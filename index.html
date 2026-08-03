@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Game</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .quiz-box {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: #e8e8e8;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .option:hover {
+      background: #d5d5d5;
+    }
+
+    #nextBtn, #restartBtn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #result {
+      text-align: center;
+      font-size: 22px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-box">
+    <h1>🧠 Quiz Game</h1>
+
+    <div id="quiz">
+      <p id="question"></p>
+
+      <div id="options"></div>
+
+      <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What is the capital of India?",
+        options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+        answer: "New Delhi"
+      },
+      {
+        question: "Which language is used to create web pages?",
+        options: ["HTML", "Python", "C++", "Java"],
+        answer: "HTML"
+      },
+      {
+        question: "How many days are there in a week?",
+        options: ["5", "6", "7", "8"],
+        answer: "7"
+      },
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Mars", "Jupiter", "Venus"],
+        answer: "Mars"
+      },
+      {
+        question: "What does CSS stand for?",
+        options: [
+          "Computer Style Sheets",
+          "Cascading Style Sheets",
+          "Creative Style System",
+          "Colorful Style Sheets"
+        ],
+        answer: "Cascading Style Sheets"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+
+      document.getElementById("question").textContent =
+        (currentQuestion + 1) + ". " + q.question;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach(option => {
+        const button = document.createElement("button");
+
+        button.textContent = option;
+        button.className = "option";
+
+        button.onclick = function () {
+          if (option === q.answer) {
+            score++;
+            button.style.background = "lightgreen";
+          } else {
+            button.style.background = "lightcoral";
+          }
+
+          // Disable all options after answering
+          document.querySelectorAll(".option").forEach(btn => {
+            btn.disabled = true;
+          });
+        };
+
+        optionsDiv.appendChild(button);
+      });
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").style.display = "none";
+
+      document.getElementById("result").innerHTML = `
+        <h2>🎉 Quiz Finished!</h2>
+        <p>Your score: <strong>${score}/${questions.length}</strong></p>
+        <button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById("quiz").style.display = "block";
+      document.getElementById("result").innerHTML = "";
+
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
